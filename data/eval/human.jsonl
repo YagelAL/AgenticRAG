@@ -1,0 +1,15 @@
+{"question": "Broker stops handling requests after a while when a malformed request arrives and a cap on queued request memory is configured. Where does the memory go?", "gold": ["KAFKA-20302"], "source": "human"}
+{"question": "Why do connector classes see the wrong class loader while plugins are being scanned at startup?", "gold": ["KAFKA-14654"], "source": "human"}
+{"question": "Is there a task to move the old consumer fetch unit tests over to the new refactored request manager?", "gold": ["KAFKA-14724"], "source": "human"}
+{"question": "What happens to a streams task's input partitions when a pattern-subscribed source gains or loses topics across a rebalance?", "gold": ["KAFKA-9561"], "source": "human"}
+{"question": "After deleting a topic on a single broker the replica folder is still left on disk, why?", "gold": ["KAFKA-6093"], "source": "human"}
+{"question": "Recovery of the transactional state index rereads log segments repeatedly, does it snapshot producer state correctly?", "gold": ["KAFKA-5249"], "source": "human"}
+{"question": "The website lacks docs for the command-line tool that can reset consumer group positions, is there a ticket to add them?", "gold": ["KAFKA-6312"], "source": "human"}
+{"question": "Aborting a transaction while records are still buffered raises an error that looks fatal but is not, should it be a softer exception?", "gold": ["KAFKA-10186"], "source": "human"}
+{"question": "The new consumer group heartbeat reveals information about topics the client is not allowed to describe, why?", "gold": ["KAFKA-19147"], "source": "human"}
+{"question": "Integration test services hang when stopping a node because a thread wait has no time limit", "gold": ["KAFKA-3581"], "source": "human"}
+{"question": "The configs command line tool is missing a flag form for client telemetry resources that other entity types have", "gold": ["KAFKA-17347"], "source": "human"}
+{"question": "How should the raft log client notify listeners when a snapshot becomes available to load?", "gold": ["KAFKA-12154"], "source": "human"}
+{"question": "Partition reassignment tool crashes with a string-to-long cast error when default throttle values are used", "gold": ["KAFKA-5837"], "source": "human"}
+{"question": "Using the largest integer as a node id for the group coordinator connection breaks the network client's connection logic", "gold": ["KAFKA-1925"], "source": "human"}
+{"question": "A replica that moves from leader to follower while no leader is known keeps stale partition state, how to fix?", "gold": ["KAFKA-13193"], "source": "human"}
