@@ -1,0 +1,100 @@
+{"question": "Why is the `rewind()` method only called at the start of each `poll()` and how does this affect data delivery during a rebalance?", "gold": ["KAFKA-2894"], "source": "llm", "component": "connect"}
+{"question": "Which jars in Kafka's source code cannot be mavenized?", "gold": ["KAFKA-222"], "source": "llm", "component": "contrib"}
+{"question": "Why are tests not properly cleaning up after themselves?", "gold": ["KAFKA-5433"], "source": "llm", "component": "core"}
+{"question": "Why are empty cells used to indicate incompatible versions in the Kafka Streams client-broker compatibility matrix?", "gold": ["KAFKA-18195"], "source": "llm", "component": "docs"}
+{"question": "What is the recommended approach to handle variable length fields in Kafka requests to prevent excessive memory allocation?", "gold": ["KAFKA-14063"], "source": "llm", "component": "generator"}
+{"question": "What changes are needed to wrap DSL operators according to KIP-1112?", "gold": ["KAFKA-18026"], "source": "llm", "component": "kip"}
+{"question": "What could be causing a \"ClosedChannelException\" when processing a request in Kafka?", "gold": ["KAFKA-719", "KAFKA-695"], "source": "llm", "component": "log"}
+{"question": "How can we ensure that the ongoing transaction state is carried over between segments during the cleaning process to avoid incorrect removal of transaction markers?", "gold": ["KAFKA-8351"], "source": "llm", "component": "log cleaner"}
+{"question": "What is reload4j and why was it used in the merge request instead of log4j?", "gold": ["KAFKA-13660"], "source": "llm", "component": "logging"}
+{"question": "Why are some latency metrics measured in nanoseconds using the `-ns` suffix while others, like `io-wait-time-total`, are not consistent with this naming convention?", "gold": ["KAFKA-13243"], "source": "llm", "component": "metrics"}
+{"question": "Why are the partitions that were unsubscribed from not included in the onPartitionsRevoked callback?", "gold": ["KAFKA-3664"], "source": "llm", "component": "none"}
+{"question": "Why are the retries not working when Kafka brokers are offline in a 0.9.0.1 environment?", "gold": ["KAFKA-3594"], "source": "llm", "component": "producer "}
+{"question": "Why does checking the fetch purgatory twice lead to double counting of bytes received?", "gold": ["KAFKA-703"], "source": "llm", "component": "purgatory"}
+{"question": "Why does using both --net=host and --network ducknet cause an error in Docker?", "gold": ["KAFKA-8417"], "source": "llm", "component": "system tests"}
+{"question": "What does the method `testVotedToUnattachedHigherEpoch` actually test given the code implementation?", "gold": ["KAFKA-10644"], "source": "llm", "component": "unit tests"}
+{"question": "What are some key elements we should include in our coding style guide to ensure consistency across contributions?", "gold": ["KAFKA-96"], "source": "llm", "component": "website"}
+{"question": "Can you provide an example of a failure in the RemoteIndexCacheTest for the trunk branch on October 23rd?", "gold": ["KAFKA-15671"], "source": "llm", "component": "Tiered-Storage"}
+{"question": "Why might Connect create internal topics with settings that differ from the broker's defaults, potentially leading to issues with unclean leader elections and replication factors?", "gold": ["KAFKA-4667", "KAFKA-5087"], "source": "llm", "component": "connect"}
+{"question": "Why does modifying the batch size using `--batch-size` lead to a `NumberFormatException`?", "gold": ["KAFKA-279"], "source": "llm", "component": "contrib"}
+{"question": "What could be the reason for a `BrokerEndPointNotAvailableException` during the ZK to KRaft migration?", "gold": ["KAFKA-16468"], "source": "llm", "component": "controller"}
+{"question": "Why are some network threads failing and causing API requests to get stuck without any error messages in the logs?", "gold": ["KAFKA-1804", "KAFKA-2595"], "source": "llm", "component": "core"}
+{"question": "What could cause a segfault in the kafka-native image during startup?", "gold": ["KAFKA-20314"], "source": "llm", "component": "docker"}
+{"question": "What sections in the Kafka Streams documentation should be linked for better navigation?", "gold": ["KAFKA-8227"], "source": "llm", "component": "documentation"}
+{"question": "What could happen if the original partition leader log is lost after the destination log has already caught up and the broker has committed a new record?", "gold": ["KAFKA-16082"], "source": "llm", "component": "jbod"}
+{"question": "How can we efficiently compare a loaded snapshot with the state in ZK during KRaft migration to prevent dual-write issues?", "gold": ["KAFKA-14840"], "source": "llm", "component": "kraft"}
+{"question": "What version of Kafka is causing the error related to magic v0 not supporting record headers?", "gold": ["KAFKA-8624"], "source": "llm", "component": "log"}
+{"question": "Why do the percentile values decrease after purging the samples multiple times?", "gold": ["KAFKA-5203"], "source": "llm", "component": "metrics"}
+{"question": "Why does the consumer group offset in the target cluster become larger than the topic partition offset after restarting MirrorMaker?", "gold": ["KAFKA-13932"], "source": "llm", "component": "mirrormaker"}
+{"question": "Is Kafka impacted by the critical vulnerability CVE-2018-7489?", "gold": ["KAFKA-6737"], "source": "llm", "component": "packaging"}
+{"question": "Why are there empty metadata responses in the producer logs?", "gold": ["KAFKA-1884"], "source": "llm", "component": "producer "}
+{"question": "What could cause a consumer to fail when reading from the beginning of a partition due to an incorrect log start offset?", "gold": ["KAFKA-15695"], "source": "llm", "component": "replication"}
+{"question": "Why didn't the ACL migration tool remove the ACLs on the /kafka/kafka-acl-extended node?", "gold": ["KAFKA-7752"], "source": "llm", "component": "tools"}
+{"question": "What changes were made to improve consistency in the documentation?", "gold": ["KAFKA-1467"], "source": "llm", "component": "website"}
+{"question": "Does the project ':streams:integration-tests' have a dependency on scala-library configured in its build.gradle file?", "gold": ["KAFKA-18493"], "source": "llm", "component": "build"}
+{"question": "Why do third-party clients encounter issues when sending LZ4 compressed data to Kafka brokers?", "gold": ["KAFKA-3160"], "source": "llm", "component": "compression"}
+{"question": "Can we modify Kafka Connect to handle malformed JSON messages without stopping the entire task?", "gold": ["KAFKA-6490"], "source": "llm", "component": "connect"}
+{"question": "Why does the checksum verification fail when using the payload bytes to initialize the Message object?", "gold": ["KAFKA-946"], "source": "llm", "component": "contrib"}
+{"question": "Why does the controller become unavailable after handling an ephemeral node deletion and a session expiration event sequence?", "gold": ["KAFKA-4229"], "source": "llm", "component": "controller"}
+{"question": "Why does the Kafka Verifiable Producer throw an error when using a 13-digit epoch timestamp for the --message-create-time option?", "gold": ["KAFKA-7097"], "source": "llm", "component": "core"}
+{"question": "Why am I getting a deprecation warning when using --zookeeper in my Kafka command, and how should I update my commands?", "gold": ["KAFKA-9863"], "source": "llm", "component": "docs"}
+{"question": "How can we ensure that regex subscriptions are refreshed with ACL changes to avoid consumers missing topic assignments?", "gold": ["KAFKA-18961"], "source": "llm", "component": "group-coordinator"}
+{"question": "What happens if a broker has offline partitions but none of them are for the topic being removed?", "gold": ["KAFKA-14170"], "source": "llm", "component": "kraft"}
+{"question": "Why did the Kafka brokers shut down and what caused the \"NoSuchFileException\" related to the cleaner-offset-checkpoint file?", "gold": ["KAFKA-10352"], "source": "llm", "component": "log cleaner"}
+{"question": "What happens if a Kafka MirrorMaker 2 instance tries to update Connector configurations during a rolling restart when the instance is not the leader for the Connect group?", "gold": ["KAFKA-15372"], "source": "llm", "component": "mirrormaker"}
+{"question": "Why am I getting an IllegalArgumentException with a null name when trying to resolve the Kafka dependency using Ivy?", "gold": ["KAFKA-981"], "source": "llm", "component": "packaging"}
+{"question": "How can we ensure that a transaction is committed before closing the Kafka producer?", "gold": ["KAFKA-6635"], "source": "llm", "component": "producer "}
+{"question": "Why does the replica fetcher thread get stuck in a tight loop when there's a connection refusal?", "gold": ["KAFKA-1461", "KAFKA-1629"], "source": "llm", "component": "replication"}
+{"question": "Why are the subtopology IDs and task IDs no longer consecutive when grouping processor nodes into sub-topologies?", "gold": ["KAFKA-6328"], "source": "llm", "component": "streams"}
+{"question": "What changes are needed in the security documentation to reflect the update from `--new-consumer`?", "gold": ["KAFKA-3282"], "source": "llm", "component": "tools"}
+{"question": "Why did the partition metadata not propagate within 15 seconds in the test?", "gold": ["KAFKA-4143"], "source": "llm", "component": "unit tests"}
+{"question": "Why might the current default timeout value not ensure retries always occur successfully?", "gold": ["KAFKA-19426"], "source": "llm", "component": "Tiered-Storage"}
+{"question": "Why does the Kafka tool not provide more detailed error messages when JSON files contain invisible characters like a byte order mark?", "gold": ["KAFKA-6084", "KAFKA-6413"], "source": "llm", "component": "admin"}
+{"question": "Why is there a need for multiple data copies when performing simple operations like adding a 4-byte size to the front of a message?", "gold": ["KAFKA-527"], "source": "llm", "component": "compression"}
+{"question": "Why did adding the \"admin.\" prefix to Connect worker configs break backwards compatibility?", "gold": ["KAFKA-9046"], "source": "llm", "component": "connect"}
+{"question": "What state does the group membership protocol need to persist for a successful coordinator failover?", "gold": ["KAFKA-2017"], "source": "llm", "component": "consumer"}
+{"question": "Why did the controller fail to revert to the last committed offset during the renounce process?", "gold": ["KAFKA-13100"], "source": "llm", "component": "controller"}
+{"question": "Why are some packages in the Kafka 3.9 javadoc missing descriptions?", "gold": ["KAFKA-17873"], "source": "llm", "component": "docs"}
+{"question": "Are the upgrade instructions for 0.10.1.0 valid for upgrading from brokers as old as 0.8, and should the documentation clarify the compatibility between client and broker versions?", "gold": ["KAFKA-4257"], "source": "llm", "component": "documentation"}
+{"question": "What changes are needed to ensure consistent behavior for regex subscriptions under the new consumer group protocol?", "gold": ["KAFKA-18095"], "source": "llm", "component": "group-coordinator"}
+{"question": "Why are some partitions' leaders on broker-1 even after breaking disk `d1` and recreating the topic?", "gold": ["KAFKA-16157"], "source": "llm", "component": "jbod"}
+{"question": "Why are there significant differences in retention times between leader and follower partitions?", "gold": ["KAFKA-2623"], "source": "llm", "component": "log"}
+{"question": "Why are the topic-partition IDs included directly in the metric names instead of using tags for better readability and management?", "gold": ["KAFKA-5991"], "source": "llm", "component": "metrics"}
+{"question": "What could be causing the `IllegalArgumentException` related to decreasing connection count for an address with no connections in a Kafka broker?", "gold": ["KAFKA-3689"], "source": "llm", "component": "network"}
+{"question": "Why does the Kafka committer tool fail when trying to fetch committed offsets after encountering metadata size errors?", "gold": ["KAFKA-16371"], "source": "llm", "component": "offset manager"}
+{"question": "What could be causing the KafkaException during data processing for partition testtopic-123?", "gold": ["KAFKA-8242"], "source": "llm", "component": "replication"}
+{"question": "What changes were made to the verifiable producer to ensure the timestamp is always the first column in the output?", "gold": ["KAFKA-5516"], "source": "llm", "component": "tools"}
+{"question": "Why did the test fail to send any messages and instead return an offset of 0?", "gold": ["KAFKA-3875"], "source": "llm", "component": "unit tests"}
+{"question": "Why does the Kafka Java API documentation use Scala syntax for some method parameters, and what is the rationale behind fully qualifying class names in the examples?", "gold": ["KAFKA-1625"], "source": "llm", "component": "website"}
+{"question": "How can we make the serialization process more type-safe and potentially more efficient?", "gold": ["KAFKA-16356"], "source": "llm", "component": "Tiered-Storage"}
+{"question": "Why did the admin client return timeout errors when there were actually OutOfMemoryErrors occurring?", "gold": ["KAFKA-19932"], "source": "llm", "component": "admin"}
+{"question": "What are the best steps to ensure that the fixes for #10985 are properly applied to the 2.8 sticky assignor?", "gold": ["KAFKA-13081"], "source": "llm", "component": "consumer"}
+{"question": "What are the potential solutions to address the latency issues caused by the controller lock when querying certain MBean metrics?", "gold": ["KAFKA-5120"], "source": "llm", "component": "controller"}
+{"question": "Why did the test fail to elect a leader for the partition topic1-0?", "gold": ["KAFKA-8079"], "source": "llm", "component": "core"}
+{"question": "Why does the Kafka server fail with a NoSuchFieldError when using Zstd compression on a topic with 24 partitions?", "gold": ["KAFKA-19839"], "source": "llm", "component": "docker"}
+{"question": "Why does the consumer group's assignment get recomputed during the heartbeat even when the subscription metadata hasn't changed?", "gold": ["KAFKA-18687"], "source": "llm", "component": "group-coordinator"}
+{"question": "What could happen if a directory failure occurs before the replica promotion is completed after a replica is moved between directories on the same broker?", "gold": ["KAFKA-16297"], "source": "llm", "component": "jbod"}
+{"question": "Why is Kafka failing to read complete buffer for offsets close to the maximum integer value?", "gold": ["KAFKA-4576"], "source": "llm", "component": "log"}
+{"question": "Why doesn't the script in the 0.6 archive correctly include the Kafka JAR file and necessary configuration files?", "gold": ["KAFKA-81"], "source": "llm", "component": "packaging"}
+{"question": "Why are messages being written without compression when using Snappy in Kafka?", "gold": ["KAFKA-746"], "source": "llm", "component": "producer "}
+{"question": "Why does the replica on broker2 halt with the error \"Halting because log truncation is not allowed\" when broker1 resumes leadership after being shut down and its log directory is removed?", "gold": ["KAFKA-3410"], "source": "llm", "component": "replication"}
+{"question": "Why is the offset listed after the message size in the Kafka message format description?", "gold": ["KAFKA-1726"], "source": "llm", "component": "website"}
+{"question": "Why doesn't the RLMTask warning log include the stack trace when exceptions occur?", "gold": ["KAFKA-16685"], "source": "llm", "component": "Tiered-Storage"}
+{"question": "What are the benefits of using ZStandard over other compression methods in Hadoop?", "gold": ["KAFKA-4514"], "source": "llm", "component": "compression"}
+{"question": "Does the `commit()` method in Kafka ensure that all records processed between two calls to `poll()` are committed, or can it lead to potential data loss as described?", "gold": ["KAFKA-2478"], "source": "llm", "component": "consumer"}
+{"question": "What happens to the leader and ISR in ZooKeeper when the controller is on broker 3 and both replicas on brokers 1 and 2 are stopped?", "gold": ["KAFKA-3143", "KAFKA-8152"], "source": "llm", "component": "controller"}
+{"question": "What are the steps to document KIP-571 similar to other KIPs in Kafka version 2.6?", "gold": ["KAFKA-10064"], "source": "llm", "component": "docs"}
+{"question": "What changes have been made to the segment deletion policies in Kafka?", "gold": ["KAFKA-9226"], "source": "llm", "component": "documentation"}
+{"question": "How can we ensure that a broker reloads its keystore or truststore in KRaft mode, similar to how it was done in ZK mode?", "gold": ["KAFKA-14136"], "source": "llm", "component": "kraft"}
+{"question": "What are the different reasons for records to be skipped in Kafka Streams according to KIP-210?", "gold": ["KAFKA-6376"], "source": "llm", "component": "metrics"}
+{"question": "What could be causing the class loader errors when running MM2 and how can I ensure all components are functioning correctly?", "gold": ["KAFKA-9376"], "source": "llm", "component": "mirrormaker"}
+{"question": "What change was made in KIP-890 regarding transaction management in Kafka?", "gold": ["KAFKA-14563"], "source": "llm", "component": "none"}
+{"question": "Why should the comparison operator be changed from `>=` to `<` in the given line of code?", "gold": ["KAFKA-3198"], "source": "llm", "component": "security"}
+{"question": "Why is the console consumer test failing and not consuming any messages?", "gold": ["KAFKA-3080"], "source": "llm", "component": "system tests"}
+{"question": "Why do consumer tests occasionally fail with a TopicExistsException?", "gold": ["KAFKA-3217"], "source": "llm", "component": "unit tests"}
+{"question": "What changes were made to correct typos in the Kafka documentation?", "gold": ["KAFKA-3461"], "source": "llm", "component": "website"}
+{"question": "How can we prevent a Kafka topic creation race condition in a high-concurrency environment?", "gold": ["KAFKA-4687"], "source": "llm", "component": "admin"}
+{"question": "What changes were made to accommodate Gradle 9 breaking changes in the Kafka project?", "gold": ["KAFKA-19174"], "source": "llm", "component": "build"}
+{"question": "Why am I getting KafkaException related to fetching records after upgrading the kafka-client version?", "gold": ["KAFKA-9203"], "source": "llm", "component": "compression"}
+{"question": "Why did the test fail to find enough records, expecting 100 but only finding 33?", "gold": ["KAFKA-8672"], "source": "llm", "component": "connect"}
+{"question": "What metric could be added to track the average and maximum time between poll calls in Kafka consumers?", "gold": ["KAFKA-8874"], "source": "llm", "component": "consumer"}

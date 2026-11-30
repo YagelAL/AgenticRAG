@@ -1,0 +1,9 @@
+data/*
+!data/eval/
+.env
+logs/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+.backup_review*/
