@@ -72,7 +72,7 @@ def build(n, out):
                 break
             q = llm.text("Write one natural question a Kafka user might ask whose answer is in this ticket. Paraphrase, "
                          "do not copy the title. Do not include ticket ids, class names or config names. Output only "
-                         "the question." + UNTRUSTED, fence(t["key"], t["description"][:1500])).strip()
+                         "the question." + UNTRUSTED, fence("", t["description"][:1500])).strip()
             if not q or leaky(q, t):
                 dropped += 1
                 continue
