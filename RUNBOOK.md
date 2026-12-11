@@ -22,7 +22,8 @@ Final decisions: all 11,612 tickets, local Qdrant, eval n=100 plus 15 hand-writt
 | `src/eval.py` | `--mode build`, `retrieval`, `agent` |
 | `scripts/serve_vllm.sbatch` | SLURM job that starts vLLM |
 | `scripts/tunnel.sh` | Opens the SSH tunnel to `localhost:8000` |
-| `tests/` | 12 tests in 4 files: eval helpers, agent graph with a stub LLM, render, search |
+| `tests/` | 20 tests in 5 files: eval helpers, agent graph with a stub LLM, render, search, prompt injection |
+| `src/redteam.py` | Live prompt injection attacks against vLLM. Run after changing the model or a prompt |
 | `.env.example` | `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` |
 
 ## 3. Glossary

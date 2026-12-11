@@ -80,7 +80,7 @@ def build_ticket(issue, stats):
         comments.append(body)
     dups = [l[k]["key"] for l in f.get("issuelinks") or [] for k in ("outwardIssue", "inwardIssue")
             if k in l and (l["type"]["name"] == "Duplicate")]
-    return {"key": issue["key"], "summary": strip_invisible(f["summary"]),"description": clean(f.get("description")),
+    return {"key": issue["key"], "summary": strip_invisible(f["summary"]), "description": clean(f.get("description")),
             "comments": comments, "component": comps[0] if comps else "none", "components": comps,
             "priority": (f.get("priority") or {}).get("name"), "status": (f.get("status") or {}).get("name"),
             "created": f.get("created"), "url": f"{JIRA}/browse/{issue['key']}", "duplicates": dups}
