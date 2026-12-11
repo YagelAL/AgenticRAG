@@ -27,9 +27,10 @@ def fence(key, text):
     text = strip_invisible(text)
     # detect look-alikes on a normalized copy (full-width, entities); rewrite only text that contains one,
     # so normal content such as 10^2 written as a superscript reaches the model unchanged
-    probe = unicodedata.normalize("NFKC", html.unescape(text))
+    probe = strip_invisible(unicodedata.normalize("NFKC", html.unescape(text)))
     if TAG_RE.search(probe) or SPECIAL_RE.search(probe):
-        text = SPECIAL_RE.sub("[token]", TAG_RE.sub("[tag]", probe))
+        text = probe
+    text = SPECIAL_RE.sub("[token]", TAG_RE.sub("[tag]", text))  # also on the original: NFKC can hide a token
     tag = "ticket-" + secrets.token_hex(4)
     attr = f' key="{key}"' if key else ""
     return f"<{tag}{attr}>\n{text}\n</{tag}>"
