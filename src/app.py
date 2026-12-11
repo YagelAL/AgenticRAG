@@ -39,9 +39,9 @@ for m in st.session_state.history:
         st.markdown(m["content"])
 
 if question := st.chat_input("Ask about Apache Kafka tickets"):
-    st.session_state.history.append({"role": "user", "content": question})
+    st.session_state.history.append({"role": "user", "content": esc(question)})
     with st.chat_message("user"):
-        st.markdown(question)
+        st.markdown(esc(question))
     with st.chat_message("assistant"):
         with st.spinner("Thinking"):
             r = ask(question, None if comp == "All" else comp, k, llm())
