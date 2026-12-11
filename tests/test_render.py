@@ -18,3 +18,7 @@ def test_markdown_link_neutralised():
 def test_key_linked_and_no_escaped_brackets():
     out = render("fix in [KAFKA-1] and KAFKA-2", ["KAFKA-1"])
     assert out == "fix in [KAFKA-1](https://issues.apache.org/jira/browse/KAFKA-1) and KAFKA-2"
+
+
+def test_bare_www_link_neutralised():
+    assert "`www.evil.com/x`" in render("see www.evil.com/x", [])

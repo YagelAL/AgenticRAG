@@ -3,7 +3,7 @@ import re
 from config import KEY_RE
 
 CODE_RE = re.compile(r"(```.*?```|`[^`\n]*`)", re.S)
-URL_RE = re.compile(r"(https?://\S+)")
+URL_RE = re.compile(r"((?:https?://|\bwww\.)\S+)", re.I)
 CITE_RE = re.compile(r"\[(KAFKA-\d+)\]", re.I)
 
 
