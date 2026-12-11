@@ -22,7 +22,7 @@ Final decisions: all 11,612 tickets, local Qdrant, eval n=100 plus 15 hand-writt
 | `src/eval.py` | `--mode build`, `retrieval`, `agent` |
 | `scripts/serve_vllm.sbatch` | SLURM job that starts vLLM |
 | `scripts/tunnel.sh` | Opens the SSH tunnel to `localhost:8000` |
-| `tests/` | 20 tests in 5 files: eval helpers, agent graph with a stub LLM, render, search, prompt injection |
+| `tests/` | 25 tests in 5 files: eval helpers, agent graph with a stub LLM, render, search, prompt injection |
 | `src/redteam.py` | Live prompt injection attacks against vLLM. Run after changing the model or a prompt |
 | `.env.example` | `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` |
 
@@ -81,7 +81,7 @@ cd src
 python ingest.py
 ```
 
-It pulls all 11,612 tickets in about 12 requests and caches pages in `data/raw/`. A re-run skips cached pages. It deletes the stale `data/chunks.json`, so run `index.py` after every ingest.
+It pulls all 11,612 tickets in about 12 requests and caches pages in `data/raw/`. A re-run skips cached pages. It deletes the stale `data/chunks.json`, so run `index.py` after every ingest. After pulling the prompt injection changes, rerun `ingest.py` and `index.py` once: cached pages are reused, and the rebuilt data has no invisible characters.
 Pass: the log ends with `tickets=11612 manifest_total=11612` and a `comments kept=34427 dropped(bot/short)=11536` line. `data/tickets.json` exists.
 
 ### Step 3. Build the index (M)
