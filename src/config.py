@@ -16,6 +16,13 @@ TICKETS_PATH = ROOT / "data" / "tickets.json"
 CHUNKS_PATH = ROOT / "data" / "chunks.json"
 
 KEY_RE = re.compile(r"KAFKA-\d+", re.I)
+# Unicode tag chars, lone surrogates, zero-width, bidi controls and isolates, variation selectors: invisible to humans, readable by the LLM
+INVISIBLE_RE = re.compile("[\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFE00-\uFE0F\uFEFF"
+                          "\uD800-\uDFFF\U000E0000-\U000E007F\U000E0100-\U000E01EF]")
+
+
+def strip_invisible(text):
+    return INVISIBLE_RE.sub("", text or "")
 
 JIRA = "https://issues.apache.org/jira"
 MAX_KEY = 21669
