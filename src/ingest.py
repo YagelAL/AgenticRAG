@@ -4,7 +4,7 @@ import time
 
 import requests
 
-from config import CHUNKS_PATH, CHUNK_OVERLAP, CHUNK_WORDS, JIRA, MAX_KEY, PAGE_SIZE, RAW, TICKETS_PATH
+from config import CHUNKS_PATH, CHUNK_OVERLAP, CHUNK_WORDS, JIRA, MAX_KEY, PAGE_SIZE, RAW, TICKETS_PATH, strip_invisible
 
 JQL = f"project=KAFKA AND resolution=Fixed AND key <= KAFKA-{MAX_KEY} ORDER BY key DESC"
 FIELDS = "summary,description,comment,components,priority,status,created,issuelinks"
@@ -36,7 +36,7 @@ def fetch_page(start):
 
 
 def clean(text):
-    text = (text or "").replace("\r\n", "\n").replace("\xa0", " ")
+    text = strip_invisible(text).replace("\r\n", "\n").replace("\xa0", " ")
     text = re.sub(r"\{code[^}]*\}(.*?)\{code\}", lambda m: m.group(1).strip()[:1500], text, flags=re.S)
     text = re.sub(r"\{noformat\}(.*?)\{noformat\}", lambda m: m.group(1).strip()[:1500], text, flags=re.S)
     text = re.sub(r"\{(quote|panel[^}]*)\}", "", text)
@@ -80,7 +80,7 @@ def build_ticket(issue, stats):
         comments.append(body)
     dups = [l[k]["key"] for l in f.get("issuelinks") or [] for k in ("outwardIssue", "inwardIssue")
             if k in l and (l["type"]["name"] == "Duplicate")]
-    return {"key": issue["key"], "summary": f["summary"], "description": clean(f.get("description")),
+    return {"key": issue["key"], "summary": strip_invisible(f["summary"]), "description": clean(f.get("description")),
             "comments": comments, "component": comps[0] if comps else "none", "components": comps,
             "priority": (f.get("priority") or {}).get("name"), "status": (f.get("status") or {}).get("name"),
             "created": f.get("created"), "url": f"{JIRA}/browse/{issue['key']}", "duplicates": dups}

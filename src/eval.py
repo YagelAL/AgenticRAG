@@ -54,7 +54,7 @@ def leaky(q, t):
 
 
 def build(n, out):
-    from agent import LLM
+    from agent import LLM, UNTRUSTED, fence
     llm = LLM()
     tickets = [t for t in json.load(open(TICKETS_PATH)) if len(t["description"]) >= 300]
     by_comp = defaultdict(list)
@@ -72,7 +72,7 @@ def build(n, out):
                 break
             q = llm.text("Write one natural question a Kafka user might ask whose answer is in this ticket. Paraphrase, "
                          "do not copy the title. Do not include ticket ids, class names or config names. Output only "
-                         "the question.", t["description"][:1500]).strip()
+                         "the question." + UNTRUSTED, fence(t["key"], t["description"][:1500])).strip()
             if not q or leaky(q, t):
                 dropped += 1
                 continue
